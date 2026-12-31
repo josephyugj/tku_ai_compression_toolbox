@@ -1,0 +1,19 @@
+[16:38:53] Y1Imp edge-device demo starting (model-compression-exp container methodology)
+[16:38:53] === Topic 1 (Y1S1/Y1S2) — HR-MPQ on Qwen2.5-0.5B's real layer shapes ===
+[16:38:53] built 96 real LayerDescriptors from Qwen2.5-0.5B (hidden=896, intermediate=4864, n_layers=24)
+[16:38:53] [agx_orin, budget=50.0] total_latency_ms=1.3233 est_loss=49.700 bit_dist={4: 7, 8: 41, 16: 48} (allocation solved in 1.77 ms)
+[16:38:53] [agx_orin, budget=150.0] total_latency_ms=0.8674 est_loss=150.000 bit_dist={4: 48, 8: 5, 16: 43} (allocation solved in 2.47 ms)
+[16:38:53] [orin_nx, budget=50.0] total_latency_ms=2.7042 est_loss=49.200 bit_dist={4: 0, 8: 61, 16: 35} (allocation solved in 1.76 ms)
+[16:38:53] [orin_nx, budget=150.0] total_latency_ms=2.4150 est_loss=148.700 bit_dist={4: 25, 8: 71, 16: 0} (allocation solved in 3.01 ms)
+[16:38:53] fidelity spot-check: layer0 @4-bit -> ESTIMATED (source: roofline estimate from agx_orin memory bandwidth (204.8 GB/s), no direct anchor)
+[16:38:53] === Topic 2 (Y1S3) — NAS training-budget reliability diagnostic ===
+[16:38:53] [small_budget (4000 img/8 epoch scale)] friedman_chi2=4.8000 friedman_p=0.0907 reliable_at_this_budget=False
+[16:38:53] [large_budget (10x scale)] friedman_chi2=10.0000 friedman_p=0.0067 reliable_at_this_budget=True
+[16:38:53] === Topic 3 (Y1S4) — 3-tier fidelity energy/latency estimation ===
+[16:38:53] Qwen2.5-0.5B-scale linear-layer param count used for estimation: 286,261,248
+[16:38:53] [agx_orin, 16-bit] latency_ms=2.7955 energy_mJ/inference=nan fidelity=ESTIMATED
+[16:38:53] [agx_orin, 8-bit] latency_ms=1.3978 energy_mJ/inference=nan fidelity=ESTIMATED
+[16:38:53] [agx_orin, 4-bit] latency_ms=0.6989 energy_mJ/inference=nan fidelity=ESTIMATED
+[16:38:53] [agx_orin, 2-bit] latency_ms=2.0417 energy_mJ/inference=62.9775 fidelity=ESTIMATED
+[16:38:53] full estimation matrix: 40 rows, fidelity distribution = {'CALIBRATED': 0, 'ESTIMATED': 8, 'ASSUMED': 32}
+[16:38:53] Y1Imp edge-device demo complete — all three Y1 topic modules executed successfully

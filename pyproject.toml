@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tku_ai_compression_toolbox"
+version = "0.1.0"
+description = "AI 模型壓縮工具箱 — NSTC 114-2221-E-032-036 Y1Imp/Y2Imp: integrates 7 topics' validated compression algorithms into one package."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "Kuo-Chung Yu", email = "133742@o365.tku.edu.tw" }]
+dependencies = [
+    "numpy",
+    "scipy",
+]
+
+[project.optional-dependencies]
+# Topics 4-7's tensor-level functions need torch; kept optional so a base
+# install (Topics 1-3, pure Python/NumPy/SciPy) never pulls in a multi-GB
+# torch wheel on a host that doesn't need it.
+torch = ["torch"]
+# Full parity with the model-compression-exp Docker container, for anyone
+# running the topic 4-7 tests/demos that touch real transformer models.
+full = ["torch", "transformers", "peft"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "torch: requires a real torch install (run inside model-compression-exp Docker container, or after `pip install -e .[torch]`)",
+]
